@@ -79,6 +79,42 @@ export default defineConfig(
       globals: globals.browser,
     },
   },
+  // The scripts that keep the Node version in line run in Node, not in the browser.
+  {
+    files: ['scripts/**/*.ts'],
+    plugins: {
+      '@typescript-eslint': typescriptEslintPlugin,
+    },
+    rules: {
+      ...tseslint.configs.recommended.rules,
+      ...tseslint.configs.recommendedTypeChecked.rules,
+      '@typescript-eslint/explicit-function-return-type': 'error',
+      '@typescript-eslint/no-explicit-any': 'error',
+    },
+    languageOptions: {
+      parser: tsparser,
+      parserOptions: {
+        ecmaVersion: 2024,
+        sourceType: 'module',
+        project: './tsconfig.scripts.json',
+      },
+      globals: globals.node,
+    },
+  },
+  {
+    files: ['scripts/**/*.test.ts'],
+    plugins: {
+      vitest,
+    },
+    rules: {
+      ...vitest.configs.recommended.rules,
+    },
+    languageOptions: {
+      globals: {
+        ...vitest.environments.env.globals,
+      },
+    },
+  },
   {
     files: ['src/**/*.{test,spec}.{ts,tsx}'],
     plugins: {

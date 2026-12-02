@@ -30,7 +30,9 @@ jobs:
     - name: Setup Node
       uses: actions/setup-node@v7
       with:
-        node-version: '22'
+        node-version-file: .nvmrc
+        # Use the latest release of the major version in .nvmrc, not an older one from the runner's cache.
+        check-latest: true
     - name: Restore cache
       uses: actions/cache@v6
       with:

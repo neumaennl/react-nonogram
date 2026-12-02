@@ -5,16 +5,36 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  schedule:
+    # Weekly, so that the end of life of the Node version is noticed without a push.
+    - cron: '0 6 * * 1'
 
 jobs:
-  test:
-    name: Test
+  node-version:
+    name: Check Node version
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
       with:
-        node-version: '22'
+        node-version-file: .nvmrc
+        # Use the latest release of the major version in .nvmrc, not an older one from the runner's cache.
+        check-latest: true
+    - name: Check engines.node, @types/node, .nvmrc and the end of life
+      # On the weekly run, a near end of life fails the job, so that GitHub sends a notification.
+      run: npm run node:check -- ${{ github.event_name == 'schedule' && '--strict' || '' }}
+
+  test:
+    name: Test
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        # Use the latest release of the major version in .nvmrc, not an older one from the runner's cache.
+        check-latest: true
     - uses: actions/cache@v6
       with:
         path: ~/.npm
@@ -25,5 +45,7 @@ jobs:
           ${{ runner.os }}-
     - name: Install dependencies
       run: npm install
+    - name: Type check the scripts
+      run: npm run typecheck
     - name: Test
       run: npm test
