@@ -75,7 +75,7 @@ export interface PackageLock {
 const SOURCES = {
   nodeSchedule: "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
   nodeIndex: "https://nodejs.org/dist/index.json",
-  npmPackage: (name: string): string => `https://registry.npmjs.org/${name.replace("/", "%2f")}`,
+  npmPackage: (name: string): string => `https://registry.npmjs.org/${name.replaceAll("/", "%2f")}`,
 };
 
 /**
