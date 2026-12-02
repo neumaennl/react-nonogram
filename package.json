@@ -4,8 +4,10 @@
   "homepage": "https://neumaennl.github.io/react-nonogram",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "dependencies": {
-    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "react": "^19.2.0",
@@ -20,6 +22,7 @@
     "eslint-plugin-testing-library": "^7.16.3",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^26.6.11",
     "@vitest/eslint-plugin": "^1.6.28",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitejs/plugin-react": "^6.3.0",
@@ -40,6 +43,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:debug": "vitest --inspect-brk --no-file-parallelism"
+    "test:debug": "vitest --inspect-brk --no-file-parallelism",
+    "typecheck": "tsc --project tsconfig.scripts.json",
+    "node:check": "node scripts/node-version.ts check",
+    "node:update": "node scripts/node-version.ts update"
   }
 }
